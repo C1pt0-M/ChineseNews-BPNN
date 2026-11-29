@@ -1,0 +1,284 @@
+{
+  "run_id": "C_svd_200_s44",
+  "experiment_id": "C_svd_200",
+  "label": "C SVD 200",
+  "scheme": "C",
+  "scheme_name": "TF-IDF + TruncatedSVD（稠密低维）",
+  "seed": 44,
+  "dataset_version": "1.1.0",
+  "split_version": "1.0.0",
+  "created_at": "2026-11-07 23:15:29",
+  "provenance": {
+    "git_head": "a993097830040f5a82b7a7c1f64f703a6b4442d5",
+    "git_status": "?? .gitattributes\n?? .gitignore\n?? README.md\n?? audit_data.py\n?? audit_member_A.py\n?? baseline_lr.py\n?? build_splits.py\n?? cleaner.py\n?? config.py\n?? crawler.py\n?? dataset/\n?? docs/\n?? evaluate_test.py\n?? main.py\n?? member_A_recheck_report.py\n?? model_config.py\n?? models/\n?? quality.py\n?? recheck_member_A.py\n?? report_experiments.py\n?? report_member_A.py\n?? reports/\n?? requirements.txt\n?? results/\n?? tests/\n?? train_bp.py\n?? verify_dataset.py\n",
+    "source_sha256": {
+      "C:\\Users\\33287\\Desktop\\ChineseNews_BPNN_Machine_Learning__1_\\ChineseNews-BPNN-main\\ChineseNews-BPNN-main\\train_bp.py": "46efbcc1a81cb80837402ef80c194904b3ea15c1596cad8f350b501a65af83bf",
+      "models\\bp.py": "cde1d13cf9aff98ea61c817c327acedc4b6d8b0f81d42bb83de684c6e814af28",
+      "models\\data.py": "3be67ae6b9a9773b3d1ac71eaabed6d6fe4e387746459f046fb50adb89f71956",
+      "models\\features.py": "007184f351a9603972e1efa603fd7f4e26f293e98f8e2dbe16d48ff3f7534a8a",
+      "models\\metrics.py": "8d979aac625881956806a7446d10f0ad0470e86018db92d1bf64e405f385979b",
+      "models\\plots.py": "f1be7876951c544b11e8a08946359da57bdd253c28cafe8b97755332b102a031",
+      "models\\runs.py": "067f7208440f94ed6bc7bbf8b8460c5f02e79a34a2ad60e09821e0e27e6c58d2",
+      "models\\trainer.py": "36169ca8eb83b2dbcb2771103c7f81737db347f75254f4be9c1c37e38ddf7cda",
+      "models\\__init__.py": "d40bb798b7d48497ff16c7f07cb412e3e4f4972dd1c1e9a22871f51cec9c728a",
+      "model_config.py": "8980d2e5905c476dda24c383e9880c85842095da8b0ba07d936abe7fa8533199"
+    },
+    "python": "3.10.22",
+    "torch": "2.14.1+cu130",
+    "torch_threads": 20,
+    "tfidf_params": {
+      "min_df": 2,
+      "max_df": 0.95,
+      "sublinear_tf": true,
+      "max_features": 20000,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "token_pattern": null,
+      "lowercase": false
+    },
+    "split_sha256": {
+      "train": "e1d8e6f78d3fb8a1de9d90488397595ffb03277f6ea062d80c4df34341916eb3",
+      "val": "9113aca8af798ec25d7c8f0062a00603b4fcf2e9afdb42077f8ea0d7ac68d2d0"
+    }
+  },
+  "feature": {
+    "scheme": "C",
+    "tfidf_features": 10864,
+    "input_dim": 200,
+    "fit_rows": 6549,
+    "sparse": false,
+    "svd_components_effective": 200,
+    "svd_explained_variance_ratio_sum": 0.20443494221503494
+  },
+  "model": {
+    "input_dim": 200,
+    "hidden_dim": 256,
+    "activation": "ReLU",
+    "dropout": 0.2,
+    "output_dim": 6,
+    "n_parameters": 52998
+  },
+  "training": {
+    "best_epoch": 13,
+    "epochs_run": 23,
+    "train_time": 3.5883619000005638,
+    "tokenize_time": 0.012285299999348354,
+    "feature_time": 1.3273073000000295,
+    "params": {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 10,
+      "min_delta": 0.0001,
+      "grad_clip": 5.0
+    },
+    "early_stopping_patience": 10,
+    "selection_metric": "f1_macro"
+  },
+  "val": {
+    "accuracy": 0.7041457286432161,
+    "precision_macro": 0.7117867587894756,
+    "recall_macro": 0.7028858752292324,
+    "f1_macro": 0.7056252115819182,
+    "f1_weighted": 0.706268489149645,
+    "per_class": {
+      "财经": {
+        "precision": 0.6366906474820144,
+        "recall": 0.6555555555555556,
+        "f1": 0.6459854014598541,
+        "support": 540
+      },
+      "体育": {
+        "precision": 0.8679245283018868,
+        "recall": 0.75564681724846,
+        "f1": 0.8079034028540066,
+        "support": 487
+      },
+      "文娱": {
+        "precision": 0.6147260273972602,
+        "recall": 0.7137176938369781,
+        "f1": 0.6605335786568537,
+        "support": 503
+      },
+      "教育": {
+        "precision": 0.7878787878787878,
+        "recall": 0.7027027027027027,
+        "f1": 0.7428571428571429,
+        "support": 518
+      },
+      "社会": {
+        "precision": 0.5179856115107914,
+        "recall": 0.5284403669724771,
+        "f1": 0.5231607629427792,
+        "support": 545
+      },
+      "国际": {
+        "precision": 0.845514950166113,
+        "recall": 0.8612521150592216,
+        "f1": 0.8533109807208717,
+        "support": 591
+      }
+    },
+    "confusion_matrix": [
+      [
+        354,
+        13,
+        27,
+        26,
+        99,
+        21
+      ],
+      [
+        19,
+        368,
+        45,
+        8,
+        30,
+        17
+      ],
+      [
+        26,
+        8,
+        359,
+        25,
+        67,
+        18
+      ],
+      [
+        37,
+        9,
+        41,
+        364,
+        47,
+        20
+      ],
+      [
+        95,
+        19,
+        93,
+        33,
+        288,
+        17
+      ],
+      [
+        25,
+        7,
+        19,
+        6,
+        25,
+        509
+      ]
+    ],
+    "n_samples": 3184,
+    "loss": 0.9140070098728391
+  },
+  "test": {
+    "accuracy": 0.6594618438464932,
+    "precision_macro": 0.673126574601809,
+    "recall_macro": 0.6632395964845111,
+    "f1_macro": 0.6641849166868098,
+    "f1_weighted": 0.6620251991284455,
+    "per_class": {
+      "财经": {
+        "precision": 0.632768361581921,
+        "recall": 0.6381766381766382,
+        "f1": 0.6354609929078014,
+        "support": 351
+      },
+      "体育": {
+        "precision": 0.8379746835443038,
+        "recall": 0.8152709359605911,
+        "f1": 0.8264669163545568,
+        "support": 406
+      },
+      "文娱": {
+        "precision": 0.567032967032967,
+        "recall": 0.7107438016528925,
+        "f1": 0.6308068459657702,
+        "support": 363
+      },
+      "教育": {
+        "precision": 0.7516129032258064,
+        "recall": 0.5574162679425837,
+        "f1": 0.6401098901098901,
+        "support": 418
+      },
+      "社会": {
+        "precision": 0.44495412844036697,
+        "recall": 0.48743718592964824,
+        "f1": 0.46522781774580335,
+        "support": 398
+      },
+      "国际": {
+        "precision": 0.804416403785489,
+        "recall": 0.770392749244713,
+        "f1": 0.7870370370370371,
+        "support": 331
+      }
+    },
+    "confusion_matrix": [
+      [
+        224,
+        5,
+        22,
+        18,
+        61,
+        21
+      ],
+      [
+        7,
+        331,
+        21,
+        9,
+        28,
+        10
+      ],
+      [
+        17,
+        13,
+        258,
+        15,
+        52,
+        8
+      ],
+      [
+        29,
+        20,
+        55,
+        233,
+        73,
+        8
+      ],
+      [
+        58,
+        20,
+        79,
+        32,
+        194,
+        15
+      ],
+      [
+        19,
+        6,
+        20,
+        3,
+        28,
+        255
+      ]
+    ],
+    "n_samples": 2267
+  },
+  "test_evaluated_at": "2026-11-07 23:22:32",
+  "notes": "验证集指标用于模型选择；测试集仅在配置确定后评估一次。测试集评估时间 2026-11-07 23:22:32。",
+  "test_dataset": {
+    "file": "dataset/splits/test.csv",
+    "rows": 2267,
+    "period": "2026-07-01 ~ 2026-10-31"
+  }
+}
